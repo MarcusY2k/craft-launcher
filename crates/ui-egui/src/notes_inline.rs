@@ -120,17 +120,16 @@ pub(crate) fn show(ui: &mut Ui, line: &str, color: Color32, size: f32, t: &Token
             text = text.family(theme::semibold());
         }
         match span.kind {
-            Kind::Plain => {
-                ui.caption(text);
-            }
             Kind::Code => {
-                ui.caption(text.monospace().color(t.ink));
+                ui.add(egui::Label::new(text.monospace().color(t.ink)).selectable(true));
             }
             Kind::Link(url) if safe_web_link(url) => {
                 ui.web_link(text.color(t.accent_ink), url);
             }
-            Kind::Link(_) => {
-                ui.caption(text);
+            // A selectable label allocates each wrapped row separately, so
+            // the first row can start beside a bullet or another span.
+            Kind::Plain | Kind::Link(_) => {
+                ui.add(egui::Label::new(text).selectable(true));
             }
         }
     }

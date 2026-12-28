@@ -297,7 +297,7 @@ fn draw(ui: &mut Ui, line: &Line<'_>, t: &Tokens, scale: f32) {
             ui.painter().vline(row.left() + 1.0, row.y_range(), egui::Stroke::new(2.0, t.line_strong));
         }
         Line::Code(text) => {
-            ui.caption(RichText::new(*text).size(body).monospace().color(t.ink));
+            ui.add(egui::Label::new(RichText::new(*text).size(body).monospace().color(t.ink)).selectable(true));
         }
         Line::Rule => {
             ui.rule();
